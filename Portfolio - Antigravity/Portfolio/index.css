@@ -1,0 +1,608 @@
+:root {
+    --bg-color: #e0e0e0;
+    --card-color-1: #1a1a1a;
+    --card-color-2: #ff4757;
+    --card-color-3: #2f3542;
+    --card-color-4: #ffffff;
+    --accent: #eccc68;
+    --border-thick: 4px solid black;
+    --border-thin: 2px solid black;
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'Space Grotesk', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: var(--font-body);
+    color: black;
+    overflow-x: hidden;
+}
+
+/* Sidebar Nav */
+.sidebar-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 80px;
+    background: black;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 0;
+    z-index: 1000;
+    border-right: 1px solid #333;
+}
+
+.logo-mark {
+    font-family: var(--font-head);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent);
+    text-decoration: none;
+    border: 2px solid var(--accent);
+    padding: 5px 10px;
+}
+
+.nav-dots {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.nav-dots a {
+    width: 12px;
+    height: 12px;
+    background: #555;
+    border-radius: 50%;
+    /* Or change to square for brutalism */
+    transition: 0.3s;
+    position: relative;
+}
+
+.nav-dots a:hover,
+.nav-dots a:focus {
+    background: var(--accent);
+    transform: scale(1.5);
+}
+
+/* Tooltip on hover */
+.add-tooltip:hover::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 25px;
+    top: -5px;
+    background: var(--accent);
+    color: black;
+    padding: 4px 8px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    border: 2px solid black;
+}
+
+.social-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.social-vertical a {
+    color: white;
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+
+.social-vertical a:hover {
+    color: var(--accent);
+}
+
+/* DECK CONTAINER */
+.deck-container {
+    padding-left: 80px;
+    /* Offset for sidebar */
+    width: 100%;
+}
+
+/* STICKY SECTIONS LOGIC */
+.sticky-section {
+    position: sticky;
+    top: 0;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-top: var(--border-thick);
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* === HERO SECTION === */
+.hero-card {
+    background: var(--card-color-1);
+    color: white;
+    position: sticky;
+    top: 0;
+}
+
+.hero-diagonal-bg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60%;
+    height: 100%;
+    background: var(--card-color-2);
+    clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+    z-index: 0;
+}
+
+.content-wrapper {
+    z-index: 1;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    max-width: 1400px;
+}
+
+.giant-text {
+    font-family: var(--font-head);
+    font-size: clamp(6rem, 15vw, 15rem);
+    line-height: 0.8;
+    font-weight: 800;
+    color: white;
+    text-transform: uppercase;
+    mix-blend-mode: difference;
+}
+
+.hero-intro {
+    text-align: right;
+    color: white;
+}
+
+.tagline {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+    background: black;
+    color: var(--accent);
+    display: inline-block;
+    padding: 5px 10px;
+}
+
+.bio-snippet {
+    font-size: 1.2rem;
+    margin-bottom: 3rem;
+    line-height: 1.4;
+}
+
+.btn-brutal {
+    background: var(--accent);
+    color: black;
+    text-decoration: none;
+    font-weight: 900;
+    padding: 1rem 3rem;
+    font-size: 1.2rem;
+    border: 4px solid white;
+    box-shadow: 10px 10px 0px white;
+    transition: 0.2s;
+    display: inline-block;
+}
+
+.btn-brutal:hover {
+    transform: translate(5px, 5px);
+    box-shadow: 5px 5px 0px white;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-weight: bold;
+    animation: bounce 2s infinite;
+    z-index: 2;
+}
+
+/* === IDENTITY SECTION === */
+.about-card {
+    background: var(--card-color-4);
+    color: black;
+}
+
+.split-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    width: 90%;
+    height: 80vh;
+    gap: 4rem;
+    align-items: center;
+}
+
+.vertical-title {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--font-head);
+    font-size: 8rem;
+    font-weight: 800;
+    position: absolute;
+    left: 2rem;
+    top: 50%;
+    transform: translateY(-50%) rotate(180deg);
+    color: rgba(0, 0, 0, 0.05);
+    z-index: 0;
+}
+
+.narrative {
+    padding-left: 8rem;
+    z-index: 1;
+}
+
+.lead {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 2rem;
+    font-family: var(--font-head);
+}
+
+.narrative p {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    max-width: 600px;
+}
+
+.visual-side {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.polygon-frame {
+    width: 400px;
+    height: 500px;
+    background: black;
+    clip-path: polygon(10% 0, 100% 0%, 100% 85%, 90% 100%, 0% 100%, 0% 15%);
+    position: relative;
+}
+
+.polygon-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    transition: 0.5s;
+}
+
+.polygon-frame:hover img {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* === ARSENAL SECTION === */
+.arsenal-card {
+    background: var(--card-color-3);
+    color: white;
+    flex-direction: column;
+}
+
+.watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 20vw;
+    font-family: var(--font-head);
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.03);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.arsenal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 90%;
+    gap: 4rem;
+    z-index: 1;
+}
+
+.tapes-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3rem;
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 2rem;
+    overflow: hidden;
+}
+
+.tape {
+    padding: 1rem;
+    white-space: nowrap;
+    transform: rotate(-5deg);
+    width: 120%;
+    margin-left: -10%;
+    box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Marquee Animation logic could go here, for now static tape look */
+
+.white-tape {
+    background: white;
+    color: black;
+}
+
+.dark-tape {
+    background: var(--accent);
+    color: black;
+    transform: rotate(3deg);
+}
+
+.edu-path {
+    border-left: 2px solid var(--accent);
+    padding-left: 3rem;
+}
+
+.edu-path h3 {
+    margin-bottom: 2rem;
+    color: var(--accent);
+}
+
+.timeline-item {
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -3.6rem;
+    top: 0.5rem;
+    width: 1rem;
+    height: 1rem;
+    background: var(--accent);
+    border-radius: 50%;
+}
+
+/* === GALLERY SECTION === */
+.gallery-card {
+    background: var(--bg-color);
+    align-items: flex-start;
+    padding-top: 5rem;
+}
+
+.gallery-header {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.gallery-header h2 {
+    font-family: var(--font-head);
+    font-size: 5rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    -webkit-text-stroke: 2px black;
+    color: transparent;
+}
+
+.mosaic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 90%;
+    margin: 0 auto;
+    gap: 20px;
+    padding-bottom: 5rem;
+}
+
+.mosaic-item {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    border: 3px solid black;
+    box-shadow: 8px 8px 0px black;
+    transition: 0.3s;
+    background: white;
+}
+
+.mosaic-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: 0.5s;
+}
+
+.mosaic-item:hover {
+    transform: translate(-5px, -5px);
+    box-shadow: 13px 13px 0px black;
+    z-index: 10;
+}
+
+.mosaic-item:hover img {
+    filter: grayscale(0%);
+    transform: scale(1.1);
+}
+
+.mosaic-item .overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--accent);
+    color: black;
+    padding: 1rem;
+    transform: translateY(100%);
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.mosaic-item:hover .overlay {
+    transform: translateY(0);
+}
+
+/* Shift items for mosaic look */
+.item-2 {
+    margin-top: 4rem;
+}
+
+.item-3 {
+    margin-top: -2rem;
+}
+
+.item-5 {
+    margin-top: 4rem;
+}
+
+/* === CONTACT SECTION === */
+.contact-card {
+    background: var(--card-color-1);
+    color: white;
+    min-height: 100vh;
+}
+
+.contact-split {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+}
+
+.contact-prompt h2 {
+    font-size: 5rem;
+    font-family: var(--font-head);
+}
+
+.raw-data {
+    font-size: 1.5rem;
+    margin: 2rem 0;
+}
+
+.brutal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 500px;
+    margin: 2rem auto;
+}
+
+.brutal-form input,
+.brutal-form textarea {
+    background: transparent;
+    border: 3px solid white;
+    color: white;
+    padding: 1rem;
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+}
+
+.brutal-form button {
+    background: white;
+    color: black;
+    border: none;
+    padding: 1rem;
+    font-weight: 900;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.brutal-form button:hover {
+    background: var(--accent);
+}
+
+/* Scroll Animation Keyframes */
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translate(-50%, 0);
+    }
+
+    50% {
+        transform: translate(-50%, 10px);
+    }
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+    .sidebar-nav {
+        width: 100%;
+        /* For now just keep it simple, or hide it */
+        height: 60px;
+        flex-direction: row;
+        padding: 0 1rem;
+        border-right: none;
+        border-bottom: 2px solid #333;
+    }
+
+    .nav-dots,
+    .social-vertical {
+        display: none;
+    }
+
+    .deck-container {
+        padding-left: 0;
+        padding-top: 60px;
+    }
+
+    .sticky-section {
+        min-height: auto;
+        padding: 4rem 1rem;
+        display: block;
+        /* Stack normally on mobile */
+        position: relative;
+        /* Disable sticky on mobile for ease */
+        height: auto;
+    }
+
+    /* Keep sticky just for effect if wanted, but simpler is better for mobile */
+    .sticky-section {
+        position: relative;
+        top: 0;
+    }
+
+    .giant-text {
+        font-size: 5rem;
+    }
+
+    .split-layout,
+    .arsenal-grid,
+    .mosaic-grid {
+        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
+        height: auto;
+    }
+
+    .hero-diagonal-bg {
+        clip-path: none;
+        width: 100%;
+        height: 50%;
+        opacity: 0.2;
+    }
+
+    .item-2,
+    .item-3,
+    .item-5 {
+        margin-top: 0;
+    }
+}

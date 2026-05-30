@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Creative Developer</title>
+    <meta name="description" content="Portfolio of a creative developer specializing in building digital experiences.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <div class="background-glow"></div>
+
+    <header class="header">
+    <nav class="nav container">
+
+        <a href="#" class="logo">Nandhana</a>
+
+        <!-- Hidden Checkbox -->
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+        <!-- Hamburger Icon -->
+        <label for="menu-toggle" class="mobile-toggle">
+            <i class="fas fa-bars"></i>
+        </label>
+
+        <!-- Navigation Links -->
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Certifications</a></li>
+            <li><a href="#contact">Contact Me</a></li>
+        </ul>
+
+    </nav>
+</header>
+
+    
+
+    <main>
+        <section id="hero" class="hero container">
+            <div class="hero-content">
+                <h1 class="title">Hello, I'm <span class="text-gradient">Nandhana</span><br></h1>
+                <p class="subtitle">I'm a frontend-focused developer with a strong passion for creating accessible,
+                    high-quality interfaces that merge design and technology seamlessly.</p>
+                <div class="hero-btns">
+                    <a href="#projects" class="btn-primary">View My certificate</a>
+                    <a href="#contact" class="btn-secondary">Get in Touch</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <pre><code><span class="keyword">const</span> <span class="variable">developer</span> = {
+  <span class="property">name</span>: <span class="string">'Nandhana'</span>,
+  <span class="property">skills</span>: [<span class="string">'Design'</span>, <span class="string">'Code'</span>],
+  <span class="property">hardWorker</span>: <span class="boolean">true</span>,
+  <span class="function">build</span>: <span class="keyword">function</span>() {
+    <span class="keyword">return</span> <span class="string">'Awesome Apps'</span>;
+  }
+};</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section container">
+            <h2 class="section-title">About <span class="accent">Me</span></h2>
+            <div class="about-grid">
+                <div class="about-image">
+                    <!-- Placeholder for user image -->
+                    <div class="img-placeholder">
+                        <img src="img2.jpg" alt="img" width="50%">
+                    </div>
+                </div>
+                <div class="about-text">
+                    <p>I am a passionate developer with a keen eye for design. I bridge the gap between engineering and
+                        aesthetics, ensuring that every project I work on not only functions perfectly but looks
+                        stunning.</p>
+                    <p>With a background in computer science and a love for digital art, I bring a unique perspective to
+                        web development. I'm always learning new technologies and pushing the boundaries of what's
+                        possible on the web.</p>
+
+                </div>
+            </div>
+        </section>
+        <!-- Education Section -->
+       <section id="education" class="section container">
+    <h2 class="section-title">My <span class="accent">Education</span></h2>
+
+    <div class="education-list">
+        <div class="edu-block">
+            <h3 class="accent">Shri Sakthikailassh Women's College</h3>
+            <p>B.Sc Computer Science (AI & DS) — <span class="year">2027</span></p>
+        </div>
+
+        <div class="edu-block">
+            <h3 class="accent">Sri Gayatri Hr. Sec. School</h3>
+            <p>HSC — <span class="year">2024</span></p>
+        </div>
+
+        <div class="edu-block">
+            <h3 class="accent">Sri Gayatri Hr. Sec. School</h3>
+            <p>SSLC — <span class="year">2022</span></p>
+        </div>
+    </div>
+</section>
+
+
+        <!-- Skills Section -->
+        <section id="skills" class="section container">
+            <h2 class="section-title">My <span class="accent">Skills</span></h2>
+
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <i class="fab fa-html5"></i>
+                    <h3>HTML5</h3>
+                </div>
+
+                <div class="skill-card">
+                    <i class="fab fa-css3-alt"></i>
+                    <h3>CSS3</h3>
+                </div>
+
+                <div class="skill-card">
+                    <i class="fab fa-python"></i>
+                    <h3>Python</h3>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="internship" class="section container">
+            <h2 class="section-title">Internship <span class="accent">Experience</span></h2>
+            <div class="projects-grid">
+                <div class="internship-card">
+                    <h3>MPeoples Business Solutions Pvt. Ltd</h3>
+                    <p><strong>Role:</strong> Frontend Intern</p>
+                    <p><strong>Skills Used:</strong> HTML, CSS</p>
+                    <p class="desc">
+                        During my internship, I learned to build a professional portfolio using HTML and CSS.
+                        I improved my understanding of layouts, responsive design, and clean UI development.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <section id="projects" class="section container">
+            <h2 class="section-title">Achievements & <span class="accent">Certifications</span></h2>
+            <div class="projects-grid">
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="img3.jpeg" alt="img">
+                    </div>
+                    <div class="project-content">
+                        <h4 class="h3">Internet of things</h4>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="img4.jpg" alt="img">
+                    </div>
+                    <div class="project-content">
+                        <h4 class="h3">Cyber security and ethical hacking</h4>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="img5.jpg" alt="img">
+                    </div>
+                    <div class="project-content">
+                        <h4 class="h3">Introduction to AI and vector search</h4>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="img6.jpeg" alt="img">
+                    </div>
+                    <div class="project-content">
+                        <h4 class="h3">Advance cpp</h4>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="img7.jpg" alt="img">
+                    </div>
+                    <div class="project-content">
+                        <h4 class="h3">Explore Generative AI</h4>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="img8.jpeg" alt="img">
+                    </div>
+                    <div class="project-content">
+                        <h4 class="h3">Introduction to BIM for the AECO industry</h4>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="contact" class="section container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h2 class="section-title">Let's <span class="accent">Connect</span></h2>
+                    <p>Have a project in mind or just want to say hi? I'd love to hear from you.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>nandhukala.21@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>520 ammasi goundre street,sollapallam,salem-636005</span>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://github.com/nandhukala21-afk/Portfolio.git"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/nandhu-kala-294040319"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://drive.google.com/file/d/1cHrH1Jm7jm8XmNGDdXHF1XNH1bW6LVcL/view?usp=drivesdk" id="CV"><i class="fa-solid fa-download"></i></a>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <input type="text" placeholder="Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Creative Developer. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
